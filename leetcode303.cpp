@@ -1,16 +1,15 @@
 class NumArray {
 public:
     vector<int> arr;
-    vector<int> prefix;
     NumArray(vector<int>& nums) {
         arr = nums;
-        prefix = arr;
-        for(int i = 1; i < prefix.size(); i++) prefix[i] = prefix[i]+prefix[i-1];
+        for(int i = 1; i < arr.size(); i++)
+            arr[i] = arr[i]+arr[i-1];
     }
     
     int sumRange(int left, int right) {
-        if(left == 0) return prefix[right];
-        return prefix[right] - prefix[left-1];
+        if(left == 0) return arr[right];
+        return arr[right]-arr[left-1];
     }
 };
 
